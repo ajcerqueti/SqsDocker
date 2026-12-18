@@ -1,0 +1,17 @@
+services:
+    elasticmq:
+        container_name: elasticmq
+        hostname: elasticmq
+        image: softwaremill/elasticmq-native
+        restart: always
+        ports:
+            - 9324:9324
+            - 9325:9325
+        volumes:
+            - "./config/elasticmq.conf:/opt/elasticmq.conf"
+            - "./config/queues.conf:/opt/queues.conf"
+        networks:
+            - elasticmq-net
+
+networks:
+    elasticmq-net:

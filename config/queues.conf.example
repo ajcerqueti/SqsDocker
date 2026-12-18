@@ -1,0 +1,5 @@
+queues {
+    example-failed { }
+    example-async  { deadLettersQueue { name = "example-failed", maxReceiveCount = 3 } }
+    example-emails { deadLettersQueue { name = "example-failed", maxReceiveCount = 3 } }
+}
